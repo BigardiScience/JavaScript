@@ -8,4 +8,6 @@ Projetos do curso "Praticando lógica de programação" da Alura. O HTML e o CSS
 
 **Carrinho de compras**: o que mais me fez pensar. Precisei separar nome e preço do produto com `split`, converter texto em número com `parseInt` e `parseFloat`, e ir acumulando o total numa variável global.
 
+**e-Ticket (ingresso)**: venda de ingressos pra Pista, Cadeira superior e Cadeira inferior. Usei `if / else if / else` pra saber qual setor foi escolhido e um `if` dentro de cada um pra conferir o estoque antes de vender. Errei bastante no caminho: comparei com `'Pista'` quando o `value` era `'pista'`, e com três `if` soltos a compra da Pista também tirava ingresso da Cadeira superior. Foi assim que entendi o `else if` de verdade.
+
 Pra testar, abre o `index.html` de qualquer um no navegador.
