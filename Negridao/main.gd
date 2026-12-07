@@ -2578,7 +2578,9 @@ func animate(a: Actor, dt: float) -> void:
 	var warrior_motion: Vector2 = RPG.Golpes.tempos(a.act) if a.act_t > 0.0 else Vector2.ZERO
 	var golpe = RPG.Golpes.para(a.act) if warrior_motion != Vector2.ZERO else null
 	if a.kind == "rat":
-		if a.state == "tail_spin":
+		if not a.dead and a.state.begins_with("oni_"):
+			anim = a.state.trim_prefix("oni_")
+		elif a.state == "tail_spin":
 			anim = "tail"
 		elif a.act_t > 0.0 and a.act != "":
 			anim = a.act
@@ -2719,7 +2721,7 @@ func animate(a: Actor, dt: float) -> void:
 	var ps: float = a.char_h / float(fdat.get("ph", a.lib["ph"]))
 	a.spr.pixel_size = ps
 	var sy := 1.0 / cos(PITCH)
-	var bob := 0.0
+	var bob := RPG.ComboOni.altura_salto(a.st_t) if a.state == "oni_salto" else 0.0
 	var sq := 0.0
 	var lunge_off := 0.0
 	if armed_stride or (procedural and anim == "walk"):

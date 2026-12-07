@@ -18,6 +18,7 @@ const Golpes := preload("res://rpg/golpes/golpes.gd")
 ## Magias e caminhos arcanos de Tormenta20 (rpg/magia).
 const Grimorio := preload("res://rpg/magia/grimorio.gd")
 const AtaquesArmas := preload("res://rpg/ataques_armas.gd")
+const ComboOni := preload("res://rpg/oni/combo.gd")
 const FX_SHADER := """
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
@@ -1185,7 +1186,16 @@ func atualizar_fx(dt: float) -> void:
 		if not is_instance_valid(f["no"]):
 			fx.erase(f)
 			continue
-		f["t"] += dt
+		if f.has("ator"):
+			# A onda e a linha de mira seguem a IA, inclusive sob lentidão ou interrupção.
+			var ator: Actor = f["ator"] if is_instance_valid(f["ator"]) else null
+			if ator == null or ator.state != f["estado"] or ator.dead:
+				f["no"].queue_free()
+				fx.erase(f)
+				continue
+			f["t"] = clampf(float(f["dur"]) - ator.st_t, 0.0, float(f["dur"]))
+		else:
+			f["t"] += dt
 		if f["mat"]:
 			f["mat"].set_shader_parameter("vida", clampf(f["t"] / f["dur"], 0.0, 1.0))
 		if f["t"] >= f["dur"]:
@@ -1304,6 +1314,9 @@ func update_enemy(e: Actor, dt: float) -> void:
 					# O bote e o giro são escolhidos na mesma faixa de aproximação.
 					em_alcance = dist <= maxf(alcance_preparo, alcance_bote)
 				if em_alcance:
+					if e.params["rpg"]["tipo"] == "oni_infero":
+						ComboOni.iniciar(self, e, golpe)
+						return
 					e.state = "esmagar"
 					e.st_t = float(golpe["janela"])
 					e.warn = 1.0
@@ -1352,6 +1365,8 @@ func update_enemy(e: Actor, dt: float) -> void:
 				impacto_esmagar(e, d, lv, dist)
 				e.state = "recover"
 				e.st_t = 1.0
+		"oni_agachar", "oni_salto", "oni_impacto", "oni_mira", "oni_direto", "oni_cruzado":
+			ComboOni.avancar(self, e, d, lv, dist, dt * lento)
 		"tail_spin":
 			var metade_giro: float = m.PRAGA_TAIL_SPIN_TIME / 2.0
 			if not e.hit_done and e.st_t <= metade_giro:

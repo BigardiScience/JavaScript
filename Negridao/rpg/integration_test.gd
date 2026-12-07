@@ -102,6 +102,48 @@ func posicionar(congelar := true) -> void:
 		i += 1
 
 
+## Exercita as transições pela IA real. O alvo sai da mira no segundo soco.
+func testar_combo_oni(oni: Actor) -> void:
+	posicionar(false)
+	oni.position = Vector3.ZERO
+	oni.state = "chase"
+	oni.params["cd_esmagar"] = 0.0
+	m.player.position = Vector3(2.6, 0, 0)
+	m.hp = 99999.0
+	m.rpg.rules.hp = m.hp
+	var passos: Array[String] = []
+	var acertos: Array[String] = []
+	var quadros_ok := true
+	var dt := 1.0 / 60.0
+	for i in 300:
+		var antes := oni.state
+		var pv: float = m.hp
+		m.iframe -= dt
+		m.rpg.update_enemy(oni, dt)
+		m.animate(oni, dt)
+		if m.hp < pv:
+			acertos.append(oni.state)
+		if antes == oni.state:
+			continue
+		passos.append(oni.state)
+		if oni.state == "recover":
+			break
+		if oni.state == "oni_mira" and oni.params["socos_oni"] == 1:
+			m.player.position.z += 3.0
+		var pose := oni.state.trim_prefix("oni_")
+		var quadros: Array = oni.lib["frames"]["side"].get(pose, [])
+		quadros_ok = quadros_ok and not quadros.is_empty() and oni.spr.texture == quadros[0]["tex"]
+	checa(passos == ["oni_agachar", "oni_salto", "oni_impacto", "oni_mira", "oni_direto",
+		"oni_mira", "oni_cruzado", "oni_mira", "oni_direto", "recover"], "Oni salta, aterrissa e dá três socos")
+	checa(quadros_ok, "Oni usa os quadros próprios em todas as fases do combo")
+	checa(acertos == ["oni_impacto", "oni_direto", "oni_direto"], "Onda acerta uma vez, segundo raio erra e terceiro mira de novo")
+	oni.state = "oni_mira"
+	oni.params["socos_oni"] = 0
+	m.rpg.aplicar_status(oni, "atordoado", 1.0)
+	m.rpg.update_enemy(oni, dt)
+	checa(oni.state == "recover" and oni.params["socos_oni"] == 0, "Interromper a mira cancela o restante da série")
+
+
 ## Camada de teste com o mesmo canvas e os mesmos quadros do corpo.
 func camada_falsa(base: Dictionary, cor: Color) -> Dictionary:
 	var frames := {}
@@ -1295,6 +1337,9 @@ func run(main: GameRuntime) -> void:
 		await espera(6.0)
 		if m.hp >= 99999.0:
 			ia_ok = false
+		for inimigo in vivos():
+			if inimigo.params["rpg"]["tipo"] == "oni_infero":
+				testar_combo_oni(inimigo)
 	checa(ia_ok, "pragas, praga robusta e Oni atacam o jogador")
 	# Aparar seguido contra ataques reais abre o contra-ataque sem travar.
 	await nova_onda()
