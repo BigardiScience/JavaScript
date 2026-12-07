@@ -1,14 +1,14 @@
 extends RefCounted
-## Salto, onda e três disparos do Oni. O relógio é o mesmo da IA de combate.
+## O Oni salta, cria uma onda ao aterrissar e golpeia o piso mais três vezes.
 const ONDA := preload("res://rpg/oni/onda.gdshader")
-const RAIO := preload("res://rpg/oni/raio.gdshader")
+const Anel := preload("res://rpg/oni/anel.gd")
 const SALTO := 0.66
 const ONDA_DUR := 0.36
 const MIRA := 0.42
 const SOCO := 0.22
-const DISPAROS := 3
-# Âncora dos nós dos dedos no quadro de soco, medida a partir do pivô no chão.
-const PUNHO_PX := Vector2(69, 83)
+const SOCOS_NO_PISO := 3
+# Distância horizontal do pivô do sprite ao punho em contato com o piso.
+const PUNHO_PX := 56.0
 
 static func iniciar(ctrl, e: Actor, golpe: Dictionary) -> void:
 	e.state = "oni_agachar"
@@ -42,48 +42,46 @@ static func avancar(ctrl, e: Actor, dados: Dictionary, nivel: int, dist: float, 
 				e.hit_done = true
 				ctrl.m.hurt_player(ctrl.rules.rolar(golpe["dano"]) + int(dados["dano_bonus"]) + nivel, e, "fisico")
 			if e.state == "oni_impacto" and e.st_t <= 0.0 and not ctrl.m.downed:
-				mirar(ctrl, e, dados["rajada"])
+				mirar(ctrl, e)
 		"oni_mira":
 			if e.st_t <= 0.0:
-				var origem: Vector3 = e.params["punho_oni"]
-				var fim: Vector3 = e.params["alvo_oni"]
 				e.params["socos_oni"] += 1
 				e.state = "oni_cruzado" if e.params["socos_oni"] == 2 else "oni_direto"
 				e.st_t = SOCO
-				feixe(ctrl, e, origem, fim, false)
-				var peito: Vector3 = ctrl.m.player.position + Vector3.UP * 1.1
-				var ponto := Geometry3D.get_closest_point_to_segment(peito, origem, fim)
-				if ponto.distance_to(peito) <= 0.48:
-					ctrl.m.hurt_player(ctrl.rules.rolar(dados["rajada"]["dano"]) + nivel, e, "nigris")
+				bater_no_piso(ctrl, e, dados["aneis"], nivel)
 		"oni_direto", "oni_cruzado":
 			if e.st_t <= 0.0:
-				if e.params["socos_oni"] < DISPAROS:
-					mirar(ctrl, e, dados["rajada"])
+				if e.params["socos_oni"] < SOCOS_NO_PISO:
+					mirar(ctrl, e)
 				else:
 					e.state = "recover"
 					e.st_t = float(dados["rec"])
 
-static func mirar(ctrl, e: Actor, rajada: Dictionary) -> void:
-	var jogo = ctrl.m
-	var alvo: Vector3 = jogo.player.position
-	jogo.face_to(e, alvo)
+static func mirar(ctrl, e: Actor) -> void:
+	var alvo: Vector3 = ctrl.m.player.position
+	ctrl.m.face_to(e, alvo)
+	e.params["alvo_oni"] = alvo
 	e.state = "oni_mira"
 	e.st_t = MIRA
-	# Projeta a ponta do punho do quadro lateral no mundo, seguindo o espelhamento do sprite.
-	var direita: Vector3 = jogo.cam.global_basis.x
+
+static func bater_no_piso(ctrl, e: Actor, dados: Dictionary, nivel: int) -> void:
+	var jogo = ctrl.m
 	var frente := Vector3(sin(e.face), 0, cos(e.face))
+	var direita: Vector3 = jogo.cam.global_basis.x
 	var lado := -1.0 if direita.dot(frente) < 0.0 else 1.0
 	var pixel := e.scale.y * e.char_h / float(e.lib["ph"])
-	var origem := e.position + direita * (lado * PUNHO_PX.x * pixel) + Vector3.UP * (PUNHO_PX.y * pixel / cos(jogo.PITCH))
-	var direcao := origem.direction_to(alvo + Vector3.UP * 1.1)
-	var alcance: float = rajada["alcance"]
-	# Limita a ponta do feixe ao piso quando o disparo aponta para baixo.
-	if direcao.y < -0.001:
-		alcance = minf(alcance, (alvo.y + 0.08 - origem.y) / direcao.y)
-	var fim := origem + direcao * alcance
-	e.params["punho_oni"] = origem
-	e.params["alvo_oni"] = fim
-	feixe(ctrl, e, origem, fim, true)
+	var origem := e.position + direita * (lado * PUNHO_PX * pixel)
+	if jogo.blocked(origem.x, origem.z, e.feet, 0.1):
+		origem = e.position
+	origem.y = jogo.ground_at(origem.x, origem.z, e.feet) + Anel.ACIMA_DO_PISO
+	var rumo: Vector3 = e.params["alvo_oni"] - origem
+	rumo.y = 0.0
+	var anel := Anel.new()
+	anel.configurar(e, frente if rumo.is_zero_approx() else rumo.normalized(), dados, ctrl.rules.rolar(dados["dano"]) + nivel)
+	jogo.level_root.add_child(anel)
+	anel.position = origem
+	ctrl.aneis_oni.append(anel)
+	jogo.shake(0.09, 0.07)
 
 static func altura_salto(restante: float) -> float:
 	var t := clampf(1.0 - restante / SALTO, 0.0, 1.0)
@@ -92,28 +90,12 @@ static func altura_salto(restante: float) -> float:
 static func onda(ctrl, e: Actor, raio: float) -> void:
 	var malha := PlaneMesh.new()
 	malha.size = Vector2.ONE * raio * 2.0
-	efeito(ctrl, e, malha, ONDA, e.position + Vector3.UP * 0.14, ONDA_DUR)
-
-static func feixe(ctrl, e: Actor, origem: Vector3, fim: Vector3, aviso: bool) -> void:
-	var eixo := origem.direction_to(fim)
-	var lateral: Vector3 = ctrl.m.cam.global_basis.z.cross(eixo)
-	if lateral.is_zero_approx():
-		lateral = ctrl.m.cam.global_basis.y
-	lateral = lateral.normalized()
-	var malha := QuadMesh.new()
-	malha.size = Vector2(origem.distance_to(fim), 0.11 if aviso else 0.66)
-	var no := efeito(ctrl, e, malha, RAIO, (origem + fim) * 0.5, MIRA if aviso else SOCO)
-	no.basis = Basis(eixo, lateral, eixo.cross(lateral))
-	no.material_override.set_shader_parameter("aviso", aviso)
-
-static func efeito(ctrl, e: Actor, malha: Mesh, shader: Shader, pos: Vector3, dur: float) -> MeshInstance3D:
 	var mat := ShaderMaterial.new()
-	mat.shader = shader
+	mat.shader = ONDA
 	var no := MeshInstance3D.new()
 	no.mesh = malha
 	no.material_override = mat
 	no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ctrl.m.level_root.add_child(no)
-	no.position = pos
-	ctrl.fx.append({"no": no, "mat": mat, "t": 0.0, "dur": dur, "ator": e, "estado": e.state})
-	return no
+	no.position = e.position + Vector3.UP * 0.14
+	ctrl.fx.append({"no": no, "mat": mat, "t": 0.0, "dur": ONDA_DUR, "ator": e, "estado": e.state})

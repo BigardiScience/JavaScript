@@ -855,7 +855,7 @@
    "xp": 2500,
    "nigris": true,
    "escala": 2.0,
-   "rajada": {"alcance": 10.0, "dano": "1d6"},
+   "aneis": {"alcance": 10.0, "raio": 0.95, "velocidade": 4.8, "dano": "1d6"},
    "esmagar": {
     "dano": "3d10",
     "raio": 3.5,

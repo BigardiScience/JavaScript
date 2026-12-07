@@ -112,6 +112,7 @@ var wave := 0
 var test_mode := false
 var fx: Array = []
 var projeteis: Array = []
+var aneis_oni: Array[ComboOni.Anel] = []
 var fx_shader: Shader
 var faisca_mesh: BoxMesh
 var pm_acc := 0.0
@@ -249,6 +250,7 @@ func tick(dt: float) -> void:
 	aviso.size = Vector2(notice_width, 0)
 	atualizar_fx(dt)
 	atualizar_projeteis(dt)
+	atualizar_aneis_oni(dt)
 	if block and (not escudo_equipado() or Rules.controlled(rules.statuses) or m.busy > 0 or m.downed):
 		cancel_guard()
 	if m.busy > 0 or m.downed:
@@ -905,6 +907,17 @@ func atualizar_projeteis(dt: float) -> void:
 				ferir(acertou, p["h"])
 			no.queue_free()
 			projeteis.erase(p)
+
+
+## Cada anel completa seu percurso mesmo quando o Oni já prepara o próximo soco.
+func atualizar_aneis_oni(dt: float) -> void:
+	for i in range(aneis_oni.size() - 1, -1, -1):
+		var anel = aneis_oni[i]
+		if not is_instance_valid(anel):
+			aneis_oni.remove_at(i)
+		elif not anel.avancar(m, dt):
+			anel.queue_free()
+			aneis_oni.remove_at(i)
 
 
 # ================= efeitos visuais =================

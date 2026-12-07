@@ -104,6 +104,10 @@ func posicionar(congelar := true) -> void:
 
 ## Exercita as transições pela IA real. O alvo sai da mira no segundo soco.
 func testar_combo_oni(oni: Actor) -> void:
+	# A arena já estava em combate. Deixa dissipar os anéis da sequência anterior.
+	var dt := 1.0 / 60.0
+	for i in 150:
+		m.rpg.atualizar_aneis_oni(dt)
 	posicionar(false)
 	oni.position = Vector3.ZERO
 	oni.state = "chase"
@@ -112,31 +116,52 @@ func testar_combo_oni(oni: Actor) -> void:
 	m.hp = 99999.0
 	m.rpg.rules.hp = m.hp
 	var passos: Array[String] = []
-	var acertos: Array[String] = []
+	var aneis: Array = []
+	var acertos_onda := 0
+	var acertos_anel := 0
+	var dano_no_soco := false
+	var terminou := false
 	var quadros_ok := true
-	var dt := 1.0 / 60.0
-	for i in 300:
-		var antes := oni.state
-		var pv: float = m.hp
+	for i in 400:
 		m.iframe -= dt
+		var pv: float = m.hp
+		m.rpg.atualizar_aneis_oni(dt)
+		if m.hp < pv:
+			acertos_anel += 1
+		if terminou:
+			if m.rpg.aneis_oni.is_empty():
+				break
+			continue
+		var antes := oni.state
+		pv = m.hp
 		m.rpg.update_enemy(oni, dt)
 		m.animate(oni, dt)
 		if m.hp < pv:
-			acertos.append(oni.state)
+			if antes == "oni_impacto":
+				acertos_onda += 1
+				m.player.position.x = 4.35
+			else:
+				dano_no_soco = true
 		if antes == oni.state:
 			continue
 		passos.append(oni.state)
 		if oni.state == "recover":
-			break
-		if oni.state == "oni_mira" and oni.params["socos_oni"] == 1:
-			m.player.position.z += 3.0
+			terminou = true
+			continue
+		if oni.state in ["oni_direto", "oni_cruzado"] and not m.rpg.aneis_oni.is_empty():
+			aneis.append(m.rpg.aneis_oni.back())
+			if aneis.size() == 2:
+				m.player.position.z += 3.0
 		var pose := oni.state.trim_prefix("oni_")
 		var quadros: Array = oni.lib["frames"]["side"].get(pose, [])
 		quadros_ok = quadros_ok and not quadros.is_empty() and oni.spr.texture == quadros[0]["tex"]
 	checa(passos == ["oni_agachar", "oni_salto", "oni_impacto", "oni_mira", "oni_direto",
 		"oni_mira", "oni_cruzado", "oni_mira", "oni_direto", "recover"], "Oni salta, aterrissa e dá três socos")
 	checa(quadros_ok, "Oni usa os quadros próprios em todas as fases do combo")
-	checa(acertos == ["oni_impacto", "oni_direto", "oni_direto"], "Onda acerta uma vez, segundo raio erra e terceiro mira de novo")
+	checa(acertos_onda == 1 and not dano_no_soco, "Onda inicial acerta uma vez e o soco no piso não causa dano instantâneo à distância")
+	checa(aneis.size() == 3 and m.rpg.aneis_oni.is_empty(), "Um anel por soco, todos com percurso finito")
+	checa(aneis.size() == 3 and aneis[0].acertou and not aneis[1].acertou and aneis[2].acertou and acertos_anel == 2,
+		"Primeiro anel acerta, esquiva evita o segundo e o terceiro corrige a mira e acerta uma vez")
 	oni.state = "oni_mira"
 	oni.params["socos_oni"] = 0
 	m.rpg.aplicar_status(oni, "atordoado", 1.0)
