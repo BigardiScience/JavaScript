@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_wanuki"
+nome = "Wanuki Akira"
+prov = "civil_4"
+latidos = Array[String](["Atrasado de novo... só mais uma vitrine.", "Esse café nem é forte de verdade.", "Olha que relógio bonito..."])
+conversa = [
+["fala", "Ei, você é Kaihō, né? Desculpa encarar. Eu tô tentando me alistar."],
+["fala", "Só Kaihō pode sair de Tokyo. E eu preciso sair."],
+["escolha", "Wanuki segura um copo de café extra forte.", [["\"Por que você precisa sair?\"", [["fala", "Quatro anos atrás minha família sumiu fora do Berço. Nunca acharam os corpos. Nenhum."], ["fala", "Se não tem corpo, ainda tem chance. Meu pai tá doente, mas eu vou trazer eles de volta."], ["flag", "ouviu_wanuki", true]]], ["\"Lá fora não é lugar pra amador.\"", [["fala", "Eu sei. Por isso eu treino toda noite. E por isso eu sempre chego atrasado no trabalho... hehe."]]]]]
+]
+de_novo = [
+["fala", "Ai, tô atrasado! De novo!"]
+]

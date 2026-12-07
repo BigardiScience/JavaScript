@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_gen"
+nome = "Velho Gen"
+prov = "civil_1"
+latidos = Array[String](["Uma moedinha, uma comidinha...", "Faz dois dias que não como..."])
+conversa = [
+["fala", "Uma comidinha, meu jovem? Qualquer coisa. Faz dois dias."],
+["escolha", "Gen estende a mão.", [["Dar o bolinho de arroz", [["tira", "Bolinho de arroz"], ["fala", "Arroz de verdade... Que o Aether ilumine seu caminho, menino. Ilumine mesmo."], ["flag", "ajudou_gen", true]], "Bolinho de arroz"], ["Dar a água filtrada", [["tira", "Água filtrada"], ["fala", "Água limpa! Faz tempo que eu não sei o gosto disso. Obrigado."], ["flag", "ajudou_gen", true]], "Água filtrada"], ["\"Não tenho nada agora.\"", [["fala", "Tudo bem. Ninguém tem."]]]]]
+]
+de_novo = [
+["fala", "Obrigado por ter parado, pelo menos."]
+]

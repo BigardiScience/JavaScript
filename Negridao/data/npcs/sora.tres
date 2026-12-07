@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_sora"
+nome = "Enfermeira Sora"
+prov = "enfermeira_1"
+latidos = Array[String](["*bocejo*", "Dois plantões seguidos..."])
+conversa = [
+["fala", "Desculpa a cara... é o segundo plantão seguido. Nem lembro a última vez que comi."],
+["escolha", "Sora mal consegue manter os olhos abertos.", [["Dar o bolinho de arroz", [["tira", "Bolinho de arroz"], ["fala", "Você é um anjo de cabelo branco, sabia? A Dona Fumiko que fez? Dá pra sentir."], ["flag", "ajudou_sora", true]], "Bolinho de arroz"], ["\"Descansa um pouco, Sora.\"", [["fala", "Quando o último paciente dormir, eu durmo. Ou seja: nunca."]]]]]
+]
+de_novo = [
+["fala", "*bocejo* ...Ah, oi."]
+]

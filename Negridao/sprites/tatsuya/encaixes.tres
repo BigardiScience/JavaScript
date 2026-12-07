@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/poses = {
+"down/idle": [{"mao": Vector2(47, 89), "escudo": Vector2(82, 89), "varinha_mao": Vector2(82, 89)}],
+"down/walk": [{"mao": Vector2(47, 89)}, {"mao": Vector2(54, 88)}, {"mao": Vector2(46, 89)}, {"mao": Vector2(53, 88), "arma_atras": true}],
+"up/idle": [{"mao": Vector2(80, 81), "escudo": Vector2(48, 80), "varinha_mao": Vector2(48, 80)}],
+"up/walk": [{"mao": Vector2(80, 81)}, {"mao": Vector2(81, 87)}, {"mao": Vector2(81, 80)}, {"mao": Vector2(80, 86)}],
+"side/idle": [{"mao": Vector2(55, 90), "oeste": {"mao": Vector2(71, 88), "arma_atras": true}}],
+"side/walk": [
+    {"mao": Vector2(55, 90), "oeste": {"mao": Vector2(71, 88), "arma_atras": true}},
+    {"mao": Vector2(50, 90), "oeste": {"mao": Vector2(72, 88), "arma_atras": true}},
+    {"mao": Vector2(46, 89), "oeste": {"mao": Vector2(79, 88)}},
+    {"mao": Vector2(47, 88), "oeste": {"mao": Vector2(80, 87)}}
+],
+"side/atk": [
+    {"mao": Vector2(81, 86)},
+    {"mao": Vector2(48, 55), "arma_atras": true},
+    {"mao": Vector2(86, 51)},
+    {"mao": Vector2(85, 86)},
+    {"mao": Vector2(88, 90)}
+],
+"down/golpeespada": [
+    {"mao": Vector2(47, 86)},
+    {"mao": Vector2(79, 56), "arma_atras": true},
+    {"mao": Vector2(42, 53)},
+    {"mao": Vector2(44, 88)},
+    {"mao": Vector2(42, 91)}
+],
+"down/parry": [{"mao": Vector2(46, 89)}, {"mao": Vector2(44, 84)}, {"mao": Vector2(68, 59)}, {"mao": Vector2(75, 66)}, {"mao": Vector2(46, 89)}]
+}

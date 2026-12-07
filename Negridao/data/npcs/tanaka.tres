@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_tanaka"
+nome = "Sr. Tanaka"
+prov = "paciente_0"
+latidos = Array[String](["Calêndula... só um pouco...", "Minha perna... queima."])
+conversa = [
+["fala", "Vocês vão sair hoje, Kaihō? A Liz disse que as compressas de Calêndula acabaram."],
+["fala", "Minha perna não para de queimar sem elas."],
+["escolha", "O que você diz ao Sr. Tanaka?", [["\"Eu prometo que trago.\"", [["fala", "Promessa de Kaihō vale ouro. Vou segurar firme até lá."], ["flag", "promessa_calendula", true]]], ["\"Vou tentar. Lá fora nada é certo.\"", [["fala", "Pelo menos você é honesto. Já é mais que muita gente."]]]]]
+]
+de_novo = [
+["fala", "Volta inteiro, tá? Com ou sem Calêndula."]
+]

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_daichi"
+nome = "Daichi"
+prov = "paciente_2"
+latidos = Array[String](["Não deixa eles me levarem!", "Lá em cima ninguém volta..."])
+conversa = [
+["fala", "Não deixa eles me levarem pro andar de cima. Lá ninguém volta."],
+["escolha", "Daichi agarra sua manga.", [["\"O que tem lá em cima?\"", [["fala", "Os que tossem preto. Levam todos pra cima, de noite. Eu ouço eles... a tosse... depois mais nada."], ["pensa", "Tosse preta... Negridão? Dentro do Berço? Isso não pode ser verdade."], ["flag", "ouviu_daichi", true]]], ["\"Ninguém vai te levar a lugar nenhum.\"", [["fala", "Você promete? Promete de Kaihō?"], ["tatsuya", "Prometo."]]]]]
+]
+de_novo = [
+["fala", "Se eu sumir, procura no andar de cima."]
+]

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_ragnar"
+nome = "Ragnar"
+prov = "civil_0"
+latidos = Array[String](["Ignição Líquida! Bebida forte, comida quente!", "Primeira dose é por conta da casa!"])
+conversa = [
+["fala", "Ô, Kaihō! Ragnar Willians, dono do Ignição Líquida. Melhor bar do Berço. Também o único que não serve água de esgoto."],
+["escolha", "Ragnar estende um panfleto amassado.", [["Aceitar o panfleto", [["da", "Panfleto da Ignição Líquida"], ["fala", "Aparece depois da missão. Kaihō que volta vivo bebe de graça!"]]], ["\"Não bebo em serviço.\"", [["fala", "Ninguém bebe em serviço. É por isso que o serviço acaba cedo, hahaha!"]]]]]
+]
+de_novo = [
+["fala", "Ignição Líquida! Não esquece!"]
+]

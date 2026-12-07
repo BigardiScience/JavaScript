@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_kuro"
+nome = "Irmão Kuro"
+prov = "civil_4"
+latidos = Array[String](["Arrependam-se! O sol está morrendo!", "Usamos o que não nos pertencia!", "O meio-dia se aproxima!"])
+conversa = [
+["fala", "\"Ao meio-dia a Negridão cobrirá sua face e consumirá sua alma!\" Você ouve, Kaihō? Você que carrega um demônio dentro?"],
+["escolha", "Ele aponta o dedo pra você.", [["\"Você acredita mesmo nisso?\"", [["fala", "Os meteoritos nos deram poderes que não eram nossos. A Negridão é a conta chegando. Cada um de vocês, Kaihō, é a dívida andando."]]], ["Ignorar e seguir em frente", [["pensa", "Todo dia tem um desses. Todo dia a mesma frase."]]]]]
+]
+de_novo = [
+["fala", "Arrependa-se, Kaihō!"]
+]

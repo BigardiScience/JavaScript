@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_mori"
+nome = "Guarda Mori"
+prov = "civil_3"
+latidos = Array[String](["Circulando, circulando.", "Toque de recolher ao meio-dia em ponto!"])
+conversa = [
+["fala", "Identificação, por favor. Ah, o uniforme. Kaihō. Pode passar."],
+["fala", "Só lembrando: ao meio-dia em ponto a rua fecha. Ninguém fica fora quando a Negridão cobre o sol."],
+["escolha", "Mori ajeita o cassetete.", [["\"Estou com o pelotão do capitão Hajimi.\"", [["fala", "O Hajimi? Hah. Serviu com ele no exército, meu irmão. Disse que ele grita mais que sirene."]]], ["\"Por que o toque é ao meio-dia?\"", [["fala", "\"Ao meio-dia a Negridão cobrirá sua face e consumirá sua alma.\" Não sei quem escreveu isso, mas desde então ninguém arrisca."]]]]]
+]
+de_novo = [
+["fala", "Circulando, Kaihō."]
+]

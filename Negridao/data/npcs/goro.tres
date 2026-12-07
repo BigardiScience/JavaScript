@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_goro"
+nome = "Goro"
+prov = "paciente_2"
+latidos = Array[String](["Meu irmão era Kaihō, sabia?", "Lá fora o céu é escuro até de dia..."])
+conversa = [
+["fala", "Meu irmão era Kaihō. Daisuke. Cavaleiro, ainda iniciante. Dizia que lá fora o céu é escuro até de dia."],
+["fala", "Saiu numa missão no inverno e não voltou. Você... por acaso conheceu?"],
+["escolha", "Você nunca ouviu esse nome.", [["Dizer a verdade", [["tatsuya", "Não conheci. Sinto muito, Goro."], ["fala", "Tudo bem. Melhor uma verdade dura do que uma esperança falsa."]]], ["\"Acho que já vi ele na unidade...\"", [["fala", "Sério?! Então ele pode estar vivo em algum lugar... Obrigado, Kaihō. Obrigado mesmo."], ["pensa", "...Espero não me arrepender disso."], ["flag", "mentiu_goro", true]]]]]
+]
+de_novo = [
+["fala", "Se encontrar um Daisuke lá fora, diz que o irmão dele tá esperando."]
+]

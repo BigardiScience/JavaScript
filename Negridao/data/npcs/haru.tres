@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_haru"
+nome = "Vovó Haru"
+prov = "paciente_0"
+latidos = Array[String](["...", "Hm-hm-hm..."])
+conversa = [
+["fala", "..."],
+["escolha", "Ela olha para o nada, cantarolando baixinho.", [["Sentar um pouco ao lado dela", [["narra", "Você se senta na beira da maca. Depois de um tempo, ela fala."], ["fala", "Em 2020 eu tinha vinte anos. Vi os dois meteoritos riscando o céu, vermelhos e pretos."], ["fala", "Todo mundo achou que era bênção. Ganhamos poderes, viramos deuses... e vinte anos depois veio a escuridão cobrar."], ["fala", "A gente não estava pagando. A gente estava devendo."], ["flag", "ouviu_haru", true]]], ["Deixar ela descansar", [["pensa", "Melhor não incomodar."]]]]]
+]
+de_novo = [
+["fala", "Hm-hm-hm... lá vem o sol... cada vez menor..."]
+]

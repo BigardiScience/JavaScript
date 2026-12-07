@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_ito"
+nome = "Sra. Ito"
+prov = "civil_2"
+latidos = Array[String](["Alguém viu um Kaihō de cicatriz no queixo?", "Ele disse que voltava em uma semana..."])
+conversa = [
+["fala", "Com licença... O meu marido é Kaihō. Saiu faz dois meses. Ele disse que voltava em uma semana."],
+["fala", "O SEK não me diz nada. Vocês avisam as famílias quando... quando alguém não volta?"],
+["escolha", "As mãos dela tremem.", [["\"Às vezes a missão demora. Não perca a esperança.\"", [["fala", "Obrigada... Eu venho aqui todo dia. É por onde ele saiu."]]], ["\"Vou perguntar na unidade por ele.\"", [["fala", "Faria isso? O nome dele é Ito Kenta. Conde, pelotão do Norte. Obrigada, obrigada..."], ["flag", "promessa_ito", true]]]]]
+]
+de_novo = [
+["fala", "Ito Kenta. Se ouvir alguma coisa..."]
+]

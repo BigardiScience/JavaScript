@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_kenji"
+nome = "Kenji"
+prov = "civil_3"
+latidos = Array[String](["Não dormi nada de novo...", "Ouviu isso? Veio do teto.", "Quarto 306, quarto 306... cadê a chave?"])
+conversa = [
+["fala", "Ei, você é Kaihō, né? Você ouviu os arranhões essa noite? Dentro das paredes!"],
+["escolha", "Kenji parece não dormir há dias.", [["\"Deve ser só rato, Kenji.\"", [["fala", "Rato não arranha no ritmo, cara. Parece que tá... contando."], ["pensa", "Ótimo. Agora EU não vou dormir."]]], ["\"Quando eu voltar, dou uma olhada nos dutos.\"", [["fala", "Sério? Valeu! Vou dormir de luz acesa até lá."], ["flag", "promessa_kenji", true]]]]]
+]
+de_novo = [
+["fala", "Se ouvir contando de novo, eu me mudo pra recepção."]
+]

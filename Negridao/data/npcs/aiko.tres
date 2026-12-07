@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_aiko"
+nome = "Enfermeira Aiko"
+prov = "enfermeira_0"
+latidos = Array[String](["Com licença! Passando!", "Leito 4 precisa trocar o curativo!", "Alguém viu as tesouras?"])
+conversa = [
+["fala", "Tatsuya! Desculpa, não posso parar. Fala andando."],
+["escolha", "Aiko não para de andar.", [["\"Precisa de ajuda com alguma coisa?\"", [["fala", "Preciso de um milagre. Mas Calêndula serve. Se achar lá fora, traz tudo que couber na mochila."]]], ["\"O Shin está pedindo água.\"", [["fala", "De novo? Vou levar daqui a pouco. Obrigada por avisar."], ["flag", "avisou_aiko", true]]]]]
+]
+de_novo = [
+["fala", "Leito 4! Leito 4!"]
+]

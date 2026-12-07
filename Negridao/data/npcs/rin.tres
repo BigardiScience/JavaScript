@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_rin"
+nome = "Kaihō Rin"
+prov = "kaiho_0"
+latidos = Array[String](["Turno de guarda de novo...", "Fica longe da água parada."])
+conversa = [
+["fala", "Vão sair hoje? Cuidado depois da zona de tratamento. Ouvi coisa grande rastejando por lá."],
+["escolha", "Rin tem o distintivo de Cavaleira no peito.", [["\"Você é Cavaleira? Há quanto tempo?\"", [["fala", "Três missões. Cavaleiro é o primeiro rank: do 1 ao 5. Depois de dez missões vira Presidente, vinte Conde, trinta e cinco Duque."], ["fala", "Príncipe só com cinquenta e recomendação de um Rei. E Rei... bom, Rei é lenda."]]], ["\"Que tipo de coisa rastejando?\"", [["fala", "Grande o bastante pra arrastar um barril. Ouvi o barulho, vi o rastro de sangue. Não fui olhar. Não sou louca."]]]]]
+]
+de_novo = [
+["fala", "Volta vivo. Odeio preencher relatório de baixa."]
+]

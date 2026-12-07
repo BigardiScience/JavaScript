@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_bunta"
+nome = "Bunta"
+prov = "civil_0"
+latidos = Array[String](["Bateria quase nova! Troco por comida!", "Feijão, arroz, qualquer coisa que encha barriga!"])
+conversa = [
+["fala", "Troco essa bateria por duas latas de feijão! Quase não tem uso! Quase."],
+["escolha", "A bateria está claramente inchada.", [["\"Você compra sucata?\"", [["fala", "Compro tudo! Placa de circuito, motor, cobre... Pago melhor que aquele velho do casaco marrom, pode apostar."], ["pensa", "O Joseph não ia gostar de ouvir isso."], ["flag", "conhece_bunta", true]]], ["\"Essa bateria vai explodir, Bunta.\"", [["fala", "Explodir é uma palavra forte. Ela só... esquenta com entusiasmo."]]]]]
+]
+de_novo = [
+["fala", "Ainda tá aqui a bateria, hein! Entusiasmada!"]
+]

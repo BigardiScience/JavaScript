@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_chie"
+nome = "Dona Chie"
+prov = "civil_2"
+latidos = Array[String](["Água filtrada! Barata, barata!", "Água limpa pra família toda!"])
+conversa = [
+["fala", "Água filtrada! Barata, barata! Quer uma garrafa, Kaihō?"],
+["escolha", "Dona Chie sorri, mostrando um dente de ouro.", [["\"Tem doente com sede no hotel Chinzanso.\"", [["fala", "No Chinzanso? A Liz compra comigo toda semana. Toma, leva essa. Pros doentes não se cobra."], ["da", "Água filtrada"], ["flag", "ganhou_agua", true]]], ["\"Hoje não, obrigado.\"", [["fala", "Lá fora não tem água limpa, viu? Depois não diz que não avisei."]]]]]
+]
+de_novo = [
+["fala", "Água filtrada! Ah, oi de novo, querido."]
+]

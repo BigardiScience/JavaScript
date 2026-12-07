@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_daigo"
+nome = "Kaihō Daigo"
+prov = "kaiho_1"
+latidos = Array[String](["Esse fedor não sai da roupa...", "O Hidetaka tá esquisito hoje."])
+conversa = [
+["fala", "O Hidetaka anda esquisito. Fica o dia todo com aquele fone no ouvido."],
+["escolha", "Daigo fala baixo, olhando para o portão.", [["\"Esquisito como?\"", [["fala", "Ri sozinho. Fala com alguém que não está aqui. Ontem eu chamei três vezes e ele não ouviu. Eu estava do lado dele."], ["pensa", "Fone no ouvido... falando com quem?"], ["flag", "suspeita_hidetaka", true]]], ["\"Cada um tem seu jeito de aguentar o esgoto.\"", [["fala", "É... Mas se fosse eu no portão, eu prestava atenção no que entra. E no que sai."]]]]]
+]
+de_novo = [
+["fala", "Fica de olho no fone dele."]
+]

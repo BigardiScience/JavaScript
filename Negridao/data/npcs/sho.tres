@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_sho"
+nome = "Sho"
+prov = "civil_1"
+latidos = Array[String](["Psst... quer ganhar dinheiro fácil?", "Raijin Shatei, hoje à noite..."])
+conversa = [
+["fala", "Psst. Kaihō. Você tem cara de quem sabe bater. Já ouviu falar do Raijin Shatei?"],
+["fala", "Luta de verdade, à noite, com aposta. Os patrocinadores pagam caro por gente com poder."],
+["escolha", "Sho olha para os lados antes de continuar.", [["\"Onde fica?\"", [["fala", "Não se fala em voz alta. Quando quiser, procura o beco atrás do Ignição Líquida e diz que o Sho mandou."], ["flag", "convite_raijin", true]]], ["\"Eu não brigo por dinheiro.\"", [["fala", "Todo mundo diz isso. Até a primeira dívida."]]]]]
+]
+de_novo = [
+["fala", "Pensa no que eu disse. Raijin Shatei."]
+]

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_yumi"
+nome = "Yumi"
+prov = "paciente_1"
+latidos = Array[String](["Tá tão frio aqui...", "Três dias de febre..."])
+conversa = [
+["fala", "Faz três dias que a febre não baixa. Eu fico contando as rachaduras do teto pra passar o tempo."],
+["escolha", "Yumi tenta sorrir.", [["Contar a história do dia em que o Klein caiu no rio", [["narra", "Você conta, com efeitos sonoros. Yumi ri tanto que tosse."], ["fala", "Para, para! Hahaha... Obrigada. Fazia tempo que eu não ria."], ["flag", "animou_yumi", true]]], ["\"Descansa. A febre vai passar.\"", [["fala", "Tomara... Volta logo, tá?"]]]]]
+]
+de_novo = [
+["fala", "Já são 214 rachaduras. Se você demorar, eu chego em 300."]
+]

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_saito"
+nome = "Sarin Saito"
+prov = "civil_5"
+latidos = Array[String](["...", "Hm."])
+conversa = [
+["fala", "Você é do pelotão do Hajimi. Saíram ontem pelo esgoto e voltaram com quatro. Vão sair de novo hoje."],
+["tatsuya", "...Quem é você?"],
+["fala", "Alguém que observa. Já ouviu falar dos Apocalípticos?"],
+["escolha", "O olhar dele não pisca.", [["\"Nunca ouvi. Quem são?\"", [["fala", "Uma seita. Soltaram gás sarin no metrô quando os primeiros Berços foram criados. Eu tinha cinco anos. Sobrevivi."], ["fala", "Se eles ainda existem, caçá-los um a um seria uma bênção para a humanidade. Se ouvir algo lá fora... me procure."], ["flag", "conhece_saito", true]]], ["\"Por que você sabe tanto sobre mim?\"", [["fala", "Porque eu presto atenção. Coisa que pouca gente faz hoje em dia."]]]]]
+]
+de_novo = [
+["fala", "Continue andando. Estão olhando pra gente."]
+]

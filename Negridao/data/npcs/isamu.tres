@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_isamu"
+nome = "Velho Isamu"
+prov = "civil_3"
+latidos = Array[String](["O céu era azul, sabia?", "Hoje só a barreira lembra como era..."])
+conversa = [
+["fala", "Dizem que antes da Negridão o céu era azul de verdade... Hoje só a barreira lembra como era."],
+["escolha", "Isamu aponta para o brilho turquesa no horizonte.", [["\"Como era o céu de verdade?\"", [["fala", "Azul de manhã, laranja de tarde. E o sol esquentava a nuca. Hoje ele é uma moeda fria lá em cima."], ["fala", "Dizem que o sol diminui um pouco por dia. Eu meço com o polegar. Já não cobre a unha."]]], ["\"A barreira protege a gente. É o que importa.\"", [["fala", "Protege, sim. Mas grade de proteção também é grade, menino."]]]]]
+]
+de_novo = [
+["fala", "Já mediu o sol hoje? Faz isso. Ajuda a lembrar."]
+]

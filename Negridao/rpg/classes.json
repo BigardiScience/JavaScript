@@ -1,0 +1,867 @@
+{
+ "versao": 2,
+ "nivel_max": 20,
+ "atributos_iniciais": {
+  "for": 4,
+  "des": 2,
+  "con": 3,
+  "int": 1,
+  "sab": 0,
+  "car": 2
+ },
+ "classe_inicial": "guerreiro",
+ "ponto_atributo_cada": 4,
+ "defesa_base": 10,
+ "armadura": {
+  "nome": "Uniforme Kaihō",
+  "defesa": 2
+ },
+ "pm_regen_s": 0.33,
+ "pm_por_golpe": 0.34,
+ "classes": [
+  {
+   "id": "guerreiro",
+   "nome": "Guerreiro",
+   "pv_ini": 20,
+   "pv_nivel": 5,
+   "pm_nivel": 3,
+   "chave": "for",
+   "papel": "Mestre das armas: golpes pesados e investidas.",
+   "habs": [
+    {
+     "id": "ataque_especial",
+     "nome": "Ataque Especial",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 2.0,
+     "tipo": "golpe",
+     "desc": "Tormenta20: gasta PM para +4 de dano por PM (até 1 PM no 1º nível, 2 no 5º, 3 no 9º, 4 no 13º, 5 no 17º).",
+     "bonus_por_pm": 4,
+     "arma": true,
+     "raio": 2.2,
+     "cor": "ffffff"
+    },
+    {
+     "id": "golpe_devastador",
+     "nome": "Golpe Devastador",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 6.0,
+     "tipo": "golpe",
+     "desc": "Arco largo: arma + 3d6 e atordoa 0,8 s.",
+     "dados": "3d6",
+     "arma": true,
+     "raio": 3.0,
+     "angulo": -0.2,
+     "status": "atordoado",
+     "st_dur": 0.8,
+     "cor": "ffd27a"
+    },
+    {
+     "id": "investida_implacavel",
+     "nome": "Investida Implacável",
+     "nivel": 5,
+     "custo": 3,
+     "recarga": 8.0,
+     "tipo": "investida",
+     "desc": "Avança 6 m: arma + 4d6 em quem estiver no caminho.",
+     "dados": "4d6",
+     "arma": true,
+     "dist": 6.0,
+     "cor": "ffb050"
+    }
+   ]
+  },
+  {
+   "id": "arcanista",
+   "nome": "Arcanista",
+   "pv_ini": 8,
+   "pv_nivel": 2,
+   "pm_nivel": 6,
+   "chave": "car",
+   "papel": "Conjurador arcano de Tormenta20: Bruxo (foco), Feiticeiro (linhagem) ou Mago (grimório).",
+   "habs": [
+    {
+     "id": "raio_arcano",
+     "nome": "Raio Arcano",
+     "nivel": 1,
+     "custo": 0,
+     "recarga": 0.6,
+     "tipo": "magia",
+     "magia": "raio_arcano",
+     "desc": "Poder de arcanista: 1d8 de essência em alcance curto, +1d8 a cada nível ímpar. Sem custo.",
+     "cor": "bf99ff"
+    },
+    {
+     "id": "seta_infalivel",
+     "nome": "Seta Infalível de Talude",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 1.0,
+     "tipo": "magia",
+     "magia": "seta_infalivel",
+     "desc": "1º círculo (Evocação): duas setas de 1d4+1 de essência que nunca erram. +2 PM: +1 seta.",
+     "cor": "d18cff"
+    },
+    {
+     "id": "explosao_chamas",
+     "nome": "Explosão de Chamas",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 1.5,
+     "tipo": "magia",
+     "magia": "explosao_chamas",
+     "desc": "1º círculo (Evocação): cone de 6 m, 2d6 de fogo, Reflexos reduz à metade. +1 PM: +1d6.",
+     "cor": "ff8026"
+    },
+    {
+     "id": "armadura_arcana",
+     "nome": "Armadura Arcana",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 2.0,
+     "tipo": "magia",
+     "magia": "armadura_arcana",
+     "desc": "1º círculo (Abjuração): +5 na Defesa pela cena.",
+     "cor": "73ccff"
+    },
+    {
+     "id": "bola_de_fogo",
+     "nome": "Bola de Fogo",
+     "nivel": 5,
+     "custo": 3,
+     "recarga": 3.0,
+     "tipo": "magia",
+     "magia": "bola_de_fogo",
+     "desc": "2º círculo (Evocação): explosão de 6 m de raio, 6d6 de fogo, Reflexos reduz à metade. +2 PM: +2d6.",
+     "cor": "ff6b1a"
+    }
+   ]
+  },
+  {
+   "id": "barbaro",
+   "nome": "Bárbaro",
+   "pv_ini": 24,
+   "pv_nivel": 6,
+   "pm_nivel": 3,
+   "chave": "for",
+   "papel": "Fúria e força bruta.",
+   "habs": [
+    {
+     "id": "furia",
+     "nome": "Fúria",
+     "nivel": 1,
+     "custo": 2,
+     "recarga": 20.0,
+     "tipo": "buff",
+     "desc": "+4 de dano e −20% de dano recebido por 12 s.",
+     "dano_bonus": 4,
+     "reducao": 0.2,
+     "dur": 12.0,
+     "cor": "ff4030"
+    },
+    {
+     "id": "golpe_brutal",
+     "nome": "Golpe Brutal",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 5.0,
+     "tipo": "golpe",
+     "desc": "Arma + 3d8.",
+     "dados": "3d8",
+     "arma": true,
+     "raio": 2.5,
+     "cor": "ff7050"
+    },
+    {
+     "id": "rugido",
+     "nome": "Rugido Selvagem",
+     "nivel": 5,
+     "custo": 3,
+     "recarga": 12.0,
+     "tipo": "giro",
+     "desc": "2d6 num raio de 4 m e atordoa 1 s.",
+     "dados": "2d6",
+     "attr": true,
+     "raio": 4.0,
+     "status": "atordoado",
+     "st_dur": 1.0,
+     "cor": "ff6040"
+    }
+   ]
+  },
+  {
+   "id": "bardo",
+   "nome": "Bardo",
+   "pv_ini": 12,
+   "pv_nivel": 3,
+   "pm_nivel": 4,
+   "chave": "car",
+   "papel": "Música mágica: inspira e confunde.",
+   "habs": [
+    {
+     "id": "inspiracao",
+     "nome": "Inspiração",
+     "nivel": 1,
+     "custo": 2,
+     "recarga": 20.0,
+     "tipo": "buff",
+     "desc": "+2 de dano e +15% de velocidade por 15 s.",
+     "dano_bonus": 2,
+     "vel": 0.15,
+     "dur": 15.0,
+     "cor": "ffd84a"
+    },
+    {
+     "id": "nota_dissonante",
+     "nome": "Nota Dissonante",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 6.0,
+     "tipo": "area",
+     "desc": "2d8 + CAR em 3 m e Vulnerabilidade.",
+     "dados": "2d8",
+     "attr": true,
+     "raio": 3.0,
+     "alcance": 9.0,
+     "status": "vulneravel",
+     "st_dur": 6.0,
+     "cor": "e080ff"
+    },
+    {
+     "id": "cancao_sono",
+     "nome": "Canção do Sono",
+     "nivel": 5,
+     "custo": 4,
+     "recarga": 18.0,
+     "tipo": "area",
+     "desc": "Atordoa tudo num raio de 4 m por 2,5 s.",
+     "dados": "0d0",
+     "raio": 4.0,
+     "alcance": 9.0,
+     "status": "atordoado",
+     "st_dur": 2.5,
+     "cor": "b090ff"
+    }
+   ]
+  },
+  {
+   "id": "bucaneiro",
+   "nome": "Bucaneiro",
+   "pv_ini": 16,
+   "pv_nivel": 4,
+   "pm_nivel": 3,
+   "chave": "des",
+   "papel": "Esgrima audaciosa e mobilidade.",
+   "habs": [
+    {
+     "id": "estocada_audaz",
+     "nome": "Estocada Audaz",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 2.5,
+     "tipo": "golpe",
+     "desc": "Golpe rápido: arma + DES + 1d8.",
+     "dados": "1d8",
+     "arma": true,
+     "attr": true,
+     "raio": 2.4,
+     "angulo": 0.6,
+     "cor": "ffffff"
+    },
+    {
+     "id": "rasteira",
+     "nome": "Rasteira Galante",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 6.0,
+     "tipo": "investida",
+     "desc": "Avança 4 m: 2d6 + DES e Lentidão.",
+     "dados": "2d6",
+     "attr": true,
+     "dist": 4.0,
+     "status": "lento",
+     "st_dur": 3.0,
+     "cor": "c0e0ff"
+    },
+    {
+     "id": "insolencia",
+     "nome": "Insolência",
+     "nivel": 5,
+     "custo": 3,
+     "recarga": 20.0,
+     "tipo": "buff",
+     "desc": "Esquiva recarrega na metade do tempo por 10 s.",
+     "esquiva": 0.5,
+     "dur": 10.0,
+     "cor": "80ffd0"
+    }
+   ]
+  },
+  {
+   "id": "cacador",
+   "nome": "Caçador",
+   "pv_ini": 16,
+   "pv_nivel": 4,
+   "pm_nivel": 4,
+   "chave": "des",
+   "papel": "Rastreia e abate presas à distância.",
+   "habs": [
+    {
+     "id": "marca_presa",
+     "nome": "Marca da Presa",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 10.0,
+     "tipo": "marca",
+     "desc": "Marca o inimigo mais próximo: seus golpes nele causam +1d8 por 12 s.",
+     "status": "marcado",
+     "st_dur": 12.0,
+     "alcance": 10.0,
+     "cor": "ff3030"
+    },
+    {
+     "id": "flecha_certeira",
+     "nome": "Flecha Certeira",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 4.0,
+     "tipo": "projetil",
+     "desc": "Disparo de 3d8 + DES.",
+     "dados": "3d8",
+     "attr": true,
+     "alcance": 14.0,
+     "cor": "e0d0a0"
+    },
+    {
+     "id": "chuva_flechas",
+     "nome": "Chuva de Flechas",
+     "nivel": 5,
+     "custo": 4,
+     "recarga": 12.0,
+     "tipo": "area",
+     "desc": "4d6 + DES num raio de 4 m.",
+     "dados": "4d6",
+     "attr": true,
+     "raio": 4.0,
+     "alcance": 12.0,
+     "cor": "e0d0a0"
+    }
+   ]
+  },
+  {
+   "id": "cavaleiro",
+   "nome": "Cavaleiro",
+   "pv_ini": 20,
+   "pv_nivel": 5,
+   "pm_nivel": 3,
+   "chave": "for",
+   "papel": "Defensor honrado: aguenta e protege.",
+   "habs": [
+    {
+     "id": "baluarte",
+     "nome": "Baluarte",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 15.0,
+     "tipo": "buff",
+     "desc": "+5 de Defesa e −30% de dano recebido por 10 s.",
+     "defesa": 5,
+     "reducao": 0.3,
+     "dur": 10.0,
+     "cor": "a0c0ff"
+    },
+    {
+     "id": "golpe_escudo",
+     "nome": "Golpe de Escudo",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 6.0,
+     "tipo": "golpe",
+     "desc": "2d6 + FOR e atordoa 1 s.",
+     "dados": "2d6",
+     "attr": true,
+     "raio": 2.2,
+     "status": "atordoado",
+     "st_dur": 1.0,
+     "cor": "d0e0ff"
+    },
+    {
+     "id": "carga",
+     "nome": "Carga do Cavaleiro",
+     "nivel": 5,
+     "custo": 3,
+     "recarga": 10.0,
+     "tipo": "investida",
+     "desc": "Avança 7 m: arma + 4d8.",
+     "dados": "4d8",
+     "arma": true,
+     "dist": 7.0,
+     "cor": "ffe0a0"
+    }
+   ]
+  },
+  {
+   "id": "clerigo",
+   "nome": "Clérigo",
+   "pv_ini": 16,
+   "pv_nivel": 4,
+   "pm_nivel": 5,
+   "chave": "sab",
+   "papel": "Fé que cura e pune.",
+   "habs": [
+    {
+     "id": "curar_ferimentos",
+     "nome": "Curar Ferimentos",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 4.0,
+     "tipo": "cura",
+     "desc": "Cura 2d8 + SAB.",
+     "dados": "2d8",
+     "attr": true,
+     "cor": "80ff90"
+    },
+    {
+     "id": "luz_sagrada",
+     "nome": "Luz Sagrada",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 4.0,
+     "tipo": "projetil",
+     "desc": "3d6 + SAB (dobro contra criaturas do Nigris).",
+     "dados": "3d6",
+     "attr": true,
+     "elem": "luz",
+     "alcance": 12.0,
+     "cor": "fff2a0"
+    },
+    {
+     "id": "circulo_protecao",
+     "nome": "Círculo de Proteção",
+     "nivel": 5,
+     "custo": 4,
+     "recarga": 25.0,
+     "tipo": "buff",
+     "desc": "Escudo de 10 + SAB×3 e regenera 2% PV/s por 10 s.",
+     "escudo": 10,
+     "escudo_attr": 3,
+     "regen": 0.02,
+     "dur": 10.0,
+     "cor": "fff2a0"
+    }
+   ]
+  },
+  {
+   "id": "druida",
+   "nome": "Druida",
+   "pv_ini": 16,
+   "pv_nivel": 4,
+   "pm_nivel": 4,
+   "chave": "sab",
+   "papel": "Natureza selvagem: espinhos e garras.",
+   "habs": [
+    {
+     "id": "espinhos",
+     "nome": "Espinhos",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 4.0,
+     "tipo": "area",
+     "desc": "2d6 + SAB em 2,5 m e Lentidão.",
+     "dados": "2d6",
+     "attr": true,
+     "raio": 2.5,
+     "alcance": 9.0,
+     "status": "lento",
+     "st_dur": 3.0,
+     "cor": "70d060"
+    },
+    {
+     "id": "garras",
+     "nome": "Garras Selvagens",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 5.0,
+     "tipo": "golpe",
+     "desc": "3 golpes de 1d8 + SAB.",
+     "dados": "1d8",
+     "attr": true,
+     "acertos": 3,
+     "raio": 2.2,
+     "cor": "a0e070"
+    },
+    {
+     "id": "furia_natureza",
+     "nome": "Fúria da Natureza",
+     "nivel": 5,
+     "custo": 5,
+     "recarga": 15.0,
+     "tipo": "giro",
+     "desc": "5d6 + SAB num raio de 5 m.",
+     "dados": "5d6",
+     "attr": true,
+     "raio": 5.0,
+     "cor": "60c050"
+    }
+   ]
+  },
+  {
+   "id": "inventor",
+   "nome": "Inventor",
+   "pv_ini": 12,
+   "pv_nivel": 3,
+   "pm_nivel": 4,
+   "chave": "int",
+   "papel": "Alquimia e engenhocas.",
+   "habs": [
+    {
+     "id": "bomba",
+     "nome": "Bomba Alquímica",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 3.0,
+     "tipo": "area",
+     "desc": "2d6 + INT de fogo em 2 m e Queimadura.",
+     "dados": "2d6",
+     "attr": true,
+     "elem": "fogo",
+     "raio": 2.0,
+     "alcance": 10.0,
+     "status": "queimando",
+     "st_dur": 4.0,
+     "cor": "ff8030"
+    },
+    {
+     "id": "granada_gelo",
+     "nome": "Granada de Gelo",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 8.0,
+     "tipo": "area",
+     "desc": "3d6 + INT de gelo em 3 m; congela 1 s.",
+     "dados": "3d6",
+     "attr": true,
+     "elem": "gelo",
+     "raio": 3.0,
+     "alcance": 10.0,
+     "status": "congelado",
+     "st_dur": 1.0,
+     "cor": "8fe3ff"
+    },
+    {
+     "id": "elixir",
+     "nome": "Elixir de Batalha",
+     "nivel": 5,
+     "custo": 3,
+     "recarga": 25.0,
+     "tipo": "buff",
+     "desc": "Cura 20% PV e +25% de dano por 12 s.",
+     "cura_pct": 0.2,
+     "dano_pct": 0.25,
+     "dur": 12.0,
+     "cor": "ff80d0"
+    }
+   ]
+  },
+  {
+   "id": "ladino",
+   "nome": "Ladino",
+   "pv_ini": 12,
+   "pv_nivel": 3,
+   "pm_nivel": 4,
+   "chave": "des",
+   "papel": "Golpes furtivos e venenos.",
+   "habs": [
+    {
+     "id": "golpe_furtivo",
+     "nome": "Golpe Furtivo",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 3.0,
+     "tipo": "golpe",
+     "desc": "Arma + 2d6; dobra os dados se acertar pelas costas.",
+     "dados": "2d6",
+     "arma": true,
+     "raio": 2.0,
+     "costas": 2.0,
+     "cor": "c0a0ff"
+    },
+    {
+     "id": "passo_sombrio",
+     "nome": "Passo Sombrio",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 7.0,
+     "tipo": "passo",
+     "desc": "Surge às costas do inimigo mais próximo: 3d6 + DES.",
+     "dados": "3d6",
+     "attr": true,
+     "alcance": 8.0,
+     "cor": "8060c0"
+    },
+    {
+     "id": "lamina_envenenada",
+     "nome": "Lâmina Envenenada",
+     "nivel": 5,
+     "custo": 3,
+     "recarga": 20.0,
+     "tipo": "buff",
+     "desc": "Por 12 s seus golpes envenenam (1d6/s por 4 s).",
+     "veneno": true,
+     "dur": 12.0,
+     "cor": "80ff60"
+    }
+   ]
+  },
+  {
+   "id": "lutador",
+   "nome": "Lutador",
+   "pv_ini": 20,
+   "pv_nivel": 5,
+   "pm_nivel": 3,
+   "chave": "for",
+   "papel": "Combate desarmado em sequência.",
+   "habs": [
+    {
+     "id": "golpe_relampago",
+     "nome": "Golpe Relâmpago",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 3.0,
+     "tipo": "golpe",
+     "desc": "3 golpes de 1d6 + FOR.",
+     "dados": "1d6",
+     "attr": true,
+     "acertos": 3,
+     "raio": 2.0,
+     "cor": "ffffff"
+    },
+    {
+     "id": "arremesso",
+     "nome": "Arremesso",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 7.0,
+     "tipo": "golpe",
+     "desc": "2d8 + FOR e atordoa 1,5 s.",
+     "dados": "2d8",
+     "attr": true,
+     "raio": 2.0,
+     "angulo": 0.4,
+     "status": "atordoado",
+     "st_dur": 1.5,
+     "cor": "ffe0c0"
+    },
+    {
+     "id": "furia_golpes",
+     "nome": "Fúria de Golpes",
+     "nivel": 5,
+     "custo": 3,
+     "recarga": 10.0,
+     "tipo": "giro",
+     "desc": "5 golpes de 1d8 + FOR ao redor.",
+     "dados": "1d8",
+     "attr": true,
+     "acertos": 5,
+     "raio": 2.6,
+     "cor": "ffd090"
+    }
+   ]
+  },
+  {
+   "id": "nobre",
+   "nome": "Nobre",
+   "pv_ini": 16,
+   "pv_nivel": 4,
+   "pm_nivel": 4,
+   "chave": "car",
+   "papel": "Liderança e presença.",
+   "habs": [
+    {
+     "id": "palavras_afiadas",
+     "nome": "Palavras Afiadas",
+     "nivel": 1,
+     "custo": 1,
+     "recarga": 4.0,
+     "tipo": "projetil",
+     "desc": "2d6 + CAR e Vulnerabilidade.",
+     "dados": "2d6",
+     "attr": true,
+     "alcance": 10.0,
+     "status": "vulneravel",
+     "st_dur": 6.0,
+     "cor": "ffd0f0"
+    },
+    {
+     "id": "comandar",
+     "nome": "Comandar",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 18.0,
+     "tipo": "buff",
+     "desc": "+3 de dano por 12 s.",
+     "dano_bonus": 3,
+     "dur": 12.0,
+     "cor": "ffe080"
+    },
+    {
+     "id": "presenca_imponente",
+     "nome": "Presença Imponente",
+     "nivel": 5,
+     "custo": 4,
+     "recarga": 20.0,
+     "tipo": "giro",
+     "desc": "Atordoa tudo num raio de 5 m por 2 s.",
+     "dados": "0d0",
+     "raio": 5.0,
+     "status": "atordoado",
+     "st_dur": 2.0,
+     "cor": "ffc0e0"
+    }
+   ]
+  },
+  {
+   "id": "paladino",
+   "nome": "Paladino",
+   "pv_ini": 20,
+   "pv_nivel": 5,
+   "pm_nivel": 3,
+   "chave": "for",
+   "papel": "Guerreiro sagrado: golpeia e cura.",
+   "habs": [
+    {
+     "id": "golpe_divino",
+     "nome": "Golpe Divino",
+     "nivel": 1,
+     "custo": 2,
+     "recarga": 4.0,
+     "tipo": "golpe",
+     "desc": "Arma + 2d8 de luz (dobro contra o Nigris).",
+     "dados": "2d8",
+     "arma": true,
+     "elem": "luz",
+     "raio": 2.3,
+     "cor": "fff2a0"
+    },
+    {
+     "id": "cura_maos",
+     "nome": "Cura pelas Mãos",
+     "nivel": 3,
+     "custo": 2,
+     "recarga": 10.0,
+     "tipo": "cura",
+     "desc": "Cura 3d8 + CAR.",
+     "dados": "3d8",
+     "attr_cura": "car",
+     "attr": true,
+     "cor": "80ff90"
+    },
+    {
+     "id": "aura_sagrada",
+     "nome": "Aura Sagrada",
+     "nivel": 5,
+     "custo": 4,
+     "recarga": 25.0,
+     "tipo": "buff",
+     "desc": "−20% de dano recebido e +1d6 de luz nos golpes por 15 s.",
+     "reducao": 0.2,
+     "luz": true,
+     "dur": 15.0,
+     "cor": "fff2a0"
+    }
+   ]
+  }
+ ],
+ "arma": {
+  "nome": "Shirogane",
+  "faixas": [
+   {
+    "nivel": 1,
+    "dados": "1d10",
+    "gelo": "1d4",
+    "bonus": 0
+   },
+   {
+    "nivel": 6,
+    "dados": "1d12",
+    "gelo": "2d6",
+    "bonus": 1
+   },
+   {
+    "nivel": 11,
+    "dados": "1d12",
+    "gelo": "3d6",
+    "bonus": 2
+   },
+   {
+    "nivel": 16,
+    "dados": "2d8",
+    "gelo": "4d6",
+    "bonus": 3
+   }
+  ],
+  "critico": 19,
+  "mult_critico": 2,
+  "alcance": 2.2
+ },
+ "inimigos": {
+  "praga": {
+   "nome": "Praga",
+   "pv": 28,
+   "pv_nivel": 0.3,
+   "dano": "1d8",
+   "dano_bonus": 2,
+   "defesa": 12,
+   "vel": 3.8,
+   "janela": 0.45,
+   "rec": 0.75,
+   "alcance": 2.8,
+   "xp": 200,
+   "nigris": true
+  },
+  "praga_robusta": {
+   "nome": "Praga Robusta",
+   "pv": 95,
+   "pv_nivel": 0.3,
+   "dano": "2d8",
+   "dano_bonus": 3,
+   "defesa": 15,
+   "vel": 3.2,
+   "janela": 0.7,
+   "rec": 0.9,
+   "alcance": 3.0,
+   "xp": 700,
+   "nigris": true,
+   "escala": 1.35,
+   "esmagar": {
+    "dano": "2d10",
+    "raio": 2.4,
+    "janela": 1.0,
+    "cd": 6.0
+   }
+  },
+  "oni_infero": {
+   "nome": "Oni Infero",
+   "pv": 380,
+   "pv_nivel": 0.3,
+   "dano": "2d10",
+   "dano_bonus": 5,
+   "defesa": 18,
+   "vel": 3.4,
+   "janela": 0.8,
+   "rec": 1.0,
+   "alcance": 3.2,
+   "xp": 2500,
+   "nigris": true,
+   "escala": 2.0,
+   "esmagar": {
+    "dano": "3d10",
+    "raio": 3.5,
+    "janela": 1.1,
+    "cd": 7.0
+   }
+  }
+ },
+ "xp_cena": 300
+}

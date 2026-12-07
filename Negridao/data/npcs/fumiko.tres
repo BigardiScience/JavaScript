@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_fumiko"
+nome = "Dona Fumiko"
+prov = "civil_2"
+latidos = Array[String](["Essas toalhas não dobram sozinhas...", "Ai, minhas costas.", "Na minha época o hotel tinha 40 camareiras."])
+conversa = [
+["fala", "Bom dia, Tatsuya. Seu capitão passou aqui bufando feito chaleira."],
+["tatsuya", "Ele acorda assim. Dizem que é de nascença."],
+["fala", "Andam ouvindo barulho nos dutos do hotel à noite. Arranhões. Se você vir alguma coisa lá embaixo, avisa a Liz, tá?"],
+["escolha", "Dona Fumiko está equilibrando uma pilha enorme de toalhas.", [["Ajudar a dobrar as toalhas", [["narra", "Você dobra meia dúzia de toalhas. Ficam tortas, mas ela finge que não vê."], ["fala", "Que menino bom. Toma, leva isso. Fiz hoje cedo."], ["da", "Bolinho de arroz"], ["flag", "ajudou_fumiko", true]]], ["\"Tô atrasado, Dona Fumiko!\"", [["fala", "Vai, vai. Kaihō atrasado é Kaihō sem jantar."]]]]]
+]
+de_novo = [
+["fala", "Vai logo, menino, antes que ele volte aqui."],
+["fala", "Se achar meus óculos por aí, são de armação vermelha."]
+]

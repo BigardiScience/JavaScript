@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_shin"
+nome = "Shin"
+prov = "paciente_1"
+latidos = Array[String](["Água... alguém tem água?", "Minha boca tá seca..."])
+conversa = [
+["fala", "Água... alguém tem água? Tô pedindo desde ontem..."],
+["escolha", "Shin está com os lábios rachados.", [["Dar a lata de chá gelado", [["tira", "Chá gelado"], ["narra", "Shin bebe tudo de uma vez."], ["fala", "Ah... Que os deuses te protejam lá fora, Kaihō. Eu não vou esquecer isso."], ["flag", "ajudou_shin", true]], "Chá gelado"], ["Dar o bolinho de arroz", [["tira", "Bolinho de arroz"], ["fala", "Comida... Obrigado. Mas o que eu queria mesmo era água... hehe..."], ["flag", "ajudou_shin", true]], "Bolinho de arroz"], ["\"Vou avisar a enfermeira.\"", [["fala", "Elas estão tão ocupadas... mas obrigado."]]]]]
+]
+de_novo = [
+["fala", "Tô melhor. Acho."]
+]

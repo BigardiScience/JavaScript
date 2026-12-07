@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_taro"
+nome = "Taro"
+prov = "civil_0"
+latidos = Array[String](["Sai da frente! Entrega!", "Atrasado, atrasado!", "Isso aqui não pode cair!"])
+conversa = [
+["fala", "Opa! Desculpa, Kaihō, entrega urgente pro Ignição Líquida! Barril de saquê não espera ninguém!"],
+["escolha", "Taro está equilibrando um barril nas costas.", [["\"Quer ajuda?\"", [["fala", "Valeu, mas se eu chegar com ajuda o Ragnar desconta do meu salário. Vai entender."]]], ["\"Vai lá, corre.\"", [["fala", "Correndo!"]]]]]
+]
+de_novo = [
+["fala", "Não posso parar! Não posso parar!"]
+]

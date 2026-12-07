@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_hana"
+nome = "Hana"
+prov = "civil_5"
+latidos = Array[String](["Se o Aether flui assim, então...", "Preciso de mais dados!"])
+conversa = [
+["fala", "Com licença! Hana, estudante de engenharia de Aether. Posso fazer uma pergunta pra pesquisa?"],
+["fala", "Como é sentir o demônio interior? Ele fala com você? Dói?"],
+["escolha", "Hana segura um caderno cheio de anotações.", [["\"Eu não tenho um.\"", [["fala", "Como assim? Todo Kaihō tem um demônio, é a base da Consumação Espiritual!"], ["tatsuya", "Pois é. Eu sou a exceção."], ["pensa", "Foi por isso que me abandonaram aos dez anos. Um bastardo sem demônio."], ["flag", "contou_hana", true]]], ["\"Segredo profissional.\"", [["fala", "Ah, qual é! Tudo bem... mas se mudar de ideia, eu fico na biblioteca da zona central."]]]]]
+]
+de_novo = [
+["fala", "Se o Aether flui em espiral, então o demônio... hmm..."]
+]

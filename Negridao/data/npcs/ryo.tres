@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_ryo"
+nome = "Enfermeiro Ryo"
+prov = "enfermeiro_2"
+latidos = Array[String](["Mais uma noite sem dormir...", "Esse plantão não acaba."])
+conversa = [
+["fala", "Ei, Tatsuya. Soube que seu amigo ruivo socou a parede da cozinha semana passada? Abriu um buraco."],
+["escolha", "Ryo adora uma fofoca.", [["\"O Klein? Conta mais.\"", [["fala", "Dizem que ele estava falando sozinho antes. \"Cala a boca, cala a boca\"... e pá! Na parede."], ["pensa", "Belial... ele estava ouvindo aquele demônio de novo."]]], ["\"Isso não é da sua conta, Ryo.\"", [["fala", "Tá bom, tá bom. Só tô dizendo que a parede não fez nada."]]]]]
+]
+de_novo = [
+["fala", "A parede da cozinha ainda tá com o buraco, viu?"]
+]

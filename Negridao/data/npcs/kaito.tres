@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npcs/npc_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sprite = "fig_kaito"
+nome = "Kaito"
+prov = "civil_1"
+latidos = Array[String](["Chip de memória, quase novo!", "Só dinheiro vivo! Nada de fiado!"])
+conversa = [
+["fala", "Chip de memória, quase novo! Só dinheiro vivo, nada de fiado."],
+["escolha", "Kaito mostra uma caixa cheia de chips.", [["\"De onde vieram esses chips?\"", [["fala", "Drones de vigilância de antes da barreira. Caíram aos montes quando a Negridão começou. Quem sabe procurar, acha."]]], ["\"Tô sem dinheiro.\"", [["fala", "Kaihō sem dinheiro? O SEK tá pagando mal, hein."]]]]]
+]
+de_novo = [
+["fala", "Volta quando tiver dinheiro vivo!"]
+]
